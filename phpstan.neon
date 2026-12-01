@@ -3,12 +3,8 @@ includes:
   # Включение самых свежих и строгих правил, которые еще не вошли в основной релиз
   - phar://phpstan.phar/conf/bleedingEdge.neon
 
-  # Подключение популярных расширений (раскомментируйте нужные после их установки)
-  # - vendor/phpstan/phpstan-strict-rules/rules.neon
-  # - vendor/phpstan/phpstan-phpunit/extension.neon
-  # - vendor/phpstan/phpstan-symfony/extension.neon
-  # - vendor/phpstan/phpstan-doctrine/extension.neon
-  - ./vendor/larastan/larastan/extension.neon
+  # larastan, phpstan-strict-rules, phpstan-phpunit и phpstan-deprecation-rules подключаются
+  # автоматически через phpstan/extension-installer
 
 parameters:
   # Максимальный уровень строгости (0-9)
@@ -17,6 +13,7 @@ parameters:
   # Пути для анализа
   paths:
     - src
+    - tests
 
   # Пути для исключения из анализа
   excludePaths:
@@ -51,3 +48,7 @@ parameters:
   reportWrongPhpDocTypeInVarTag: true
   bootstrapFiles:
     - vendor/orchestra/testbench-core/laravel/bootstrap/app.php
+  strictRules:
+    # Eloquent forwards Query\Builder methods through @mixin; strict-rules mistakes them for
+    # static methods called dynamically. Everything else of strict-rules stays on.
+    dynamicCallOnStaticMethod: false
