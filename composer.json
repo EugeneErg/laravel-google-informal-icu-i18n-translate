@@ -1,25 +1,57 @@
 {
   "name": "eugene-erg/laravel-google-informal-icu-i18n-translate",
-  "description": "description",
-  "minimum-stability": "stable",
+  "description": "Laravel integration of the free Google Translate provider for eugene-erg/icu-i18n-translator",
+  "type": "library",
   "license": "MIT",
+  "keywords": ["laravel", "google-translate", "i18n", "icu", "translation"],
   "autoload": {
     "psr-4": {
       "EugeneErg\\LaravelGoogleInformalIcuI18nTranslate\\": "src/"
     }
   },
-  "require": {
-    "eugene-erg/google-informal-icu-i18n-translate": "^1.0",
-    "eugene-erg/laravel-icu-i18n-translate": "^1.0"
+  "autoload-dev": {
+    "psr-4": {
+      "Tests\\": "tests/"
+    }
   },
-  "laravel": {
-    "providers": [
-      "EugeneErg\\LaravelGoogleInformalIcuI18nTranslate\\Providers\\ServiceProvider"
-    ]
+  "minimum-stability": "stable",
+  "require": {
+    "php": "^8.3",
+    "eugene-erg/google-informal-icu-i18n-translate": "^2.0",
+    "eugene-erg/laravel-icu-i18n-translate": "^3.0",
+    "guzzlehttp/guzzle": "^7.8",
+    "illuminate/support": "^13.3"
   },
   "require-dev": {
+    "larastan/larastan": "^3.10",
     "laravel/pint": "^1.29",
+    "orchestra/testbench": "^11.1",
+    "phpstan/extension-installer": "^1.4",
     "phpstan/phpstan": "^2.2",
-    "larastan/larastan": "^3.10"
+    "phpstan/phpstan-deprecation-rules": "^2.0",
+    "phpstan/phpstan-phpunit": "^2.1",
+    "phpstan/phpstan-strict-rules": "^2.1",
+    "phpunit/phpunit": "^12.5"
+  },
+  "config": {
+    "allow-plugins": {
+      "phpstan/extension-installer": true
+    },
+    "sort-packages": true
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "EugeneErg\\LaravelGoogleInformalIcuI18nTranslate\\Providers\\ServiceProvider"
+      ]
+    }
+  },
+  "scripts": {
+    "lint": "pint --test",
+    "fix": "pint",
+    "analyse": "phpstan analyse --memory-limit=1G",
+    "test": "phpunit",
+    "coverage": "XDEBUG_MODE=coverage phpunit --coverage-text --coverage-filter src",
+    "check": ["@lint", "@analyse", "@test"]
   }
 }
