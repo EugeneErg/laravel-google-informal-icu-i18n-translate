@@ -50,7 +50,7 @@ $this->app->extend(TranslatorInterface::class . '[]', fn (array $translators) =>
 
 ## Upgrading to 2.x
 
-- Requires `eugene-erg/laravel-icu-i18n-translate` 3.x and `eugene-erg/google-informal-icu-i18n-translate` 2.x.
+- Requires `eugene-erg/laravel-icu-i18n-translate` 3.x or 4.x and `eugene-erg/google-informal-icu-i18n-translate` 2.x.
   1.x could not be installed with them.
 - The endpoint is read from `config('services.google_informal_translate.url')`. 1.x read a config key
   named `GOOGLE_ICU_I18N_TRANSLATE_API_URL`, which no config file defines.
