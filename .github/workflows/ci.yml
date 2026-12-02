@@ -2,38 +2,14 @@ name: CI
 
 on:
   push:
-    branches: [master, main]
+    branches: [main]
   pull_request:
 
 permissions:
   contents: read
 
 jobs:
-  quality:
-    name: PHP ${{ matrix.php }}
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        # Laravel 13 needs PHP >= 8.3
-        php: ['8.3', '8.4']
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: ${{ matrix.php }}
-          extensions: intl, mbstring
-          coverage: pcov
-
-      - uses: ramsey/composer-install@v3
-
-      - name: Code style (Pint)
-        run: composer lint
-
-      - name: Static analysis (PHPStan, level max)
-        run: composer analyse -- --no-progress
-
-      - name: Tests with coverage
-        run: vendor/bin/phpunit --coverage-text --coverage-filter src
+  ci:
+    uses: EugeneErg/workflows/.github/workflows/php-ci.yml@main
+    with:
+      min-php: ''  # Laravel 13 needs PHP 8.3
