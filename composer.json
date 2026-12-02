@@ -17,7 +17,7 @@
   "minimum-stability": "stable",
   "require": {
     "php": "^8.3",
-    "eugene-erg/google-informal-icu-i18n-translate": "^2.0",
+    "eugene-erg/google-informal-icu-i18n-translator": "^3.0",
     "eugene-erg/laravel-icu-i18n-translate": "^3.0 || ^4.0",
     "guzzlehttp/guzzle": "^7.8",
     "illuminate/support": "^13.3"
