@@ -1,7 +1,7 @@
 # laravel-google-informal-icu-i18n-translate
 
 Adds the free Google Translate provider
-([eugene-erg/google-informal-icu-i18n-translate](https://github.com/EugeneErg/google-informal-icu-i18n-translator))
+([eugene-erg/google-informal-icu-i18n-translator](https://github.com/EugeneErg/google-informal-icu-i18n-translator))
 to the Laravel translator ([eugene-erg/laravel-icu-i18n-translate](https://github.com/EugeneErg/Laravel-icu-i18n-translate)).
 Install it and the translator fills missing translations through Google. No API key is needed.
 
