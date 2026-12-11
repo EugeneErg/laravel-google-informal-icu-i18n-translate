@@ -62,3 +62,12 @@ $this->app->extend(TranslatorInterface::class . '[]', fn (array $translators) =>
 ```bash
 composer check   # pint, phpstan (level max), phpunit
 ```
+
+## Supported versions
+
+| Version | Since | Bug fixes | Security fixes |
+|---|---|---|---|
+| 2.x — LTS | 2026-12-01 | until 3.0 | until 2028-12-01 |
+| 1.x | 2026-04-15 | — | until 2027-06-01 |
+
+What the rows promise, and how to report a vulnerability: the [support policy](https://github.com/EugeneErg/.github/blob/main/SUPPORT.md) and the [security policy](https://github.com/EugeneErg/.github/blob/main/SECURITY.md).
