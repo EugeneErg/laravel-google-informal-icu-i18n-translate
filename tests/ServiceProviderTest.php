@@ -93,7 +93,7 @@ final class ServiceProviderTest extends TestCase
 
     private function container(): Application
     {
-        return $this->app ?? $this->fail('The application is not booted.');
+        return $this->app ?? self::fail('The application is not booted.');
     }
 
     private function google(): GoogleInformalTranslator
@@ -110,7 +110,9 @@ final class ServiceProviderTest extends TestCase
             /**
              * @param ArrayObject<int, string> $requests
              */
-            public function __construct(private readonly ArrayObject $requests) {}
+            public function __construct(private readonly ArrayObject $requests)
+            {
+            }
 
             public function sendRequest(RequestInterface $request): ResponseInterface
             {
