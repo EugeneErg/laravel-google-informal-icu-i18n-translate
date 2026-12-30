@@ -71,3 +71,5 @@ composer check   # pint, phpstan (level max), phpunit
 | 1.x | 2026-04-15 | — | until 2027-06-01 |
 
 What the rows promise, and how to report a vulnerability: the [support policy](https://github.com/EugeneErg/.github/blob/main/SUPPORT.md) and the [security policy](https://github.com/EugeneErg/.github/blob/main/SECURITY.md).
+
+What changed in each version: [releases](https://github.com/EugeneErg/laravel-google-informal-icu-i18n-translate/releases).
